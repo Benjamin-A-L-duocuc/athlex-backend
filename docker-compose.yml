@@ -1,0 +1,15 @@
+services:
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: athlex_postgres
+    environment:
+      POSTGRES_DB: athlex_db
+      POSTGRES_USER: athlex_admin
+      POSTGRES_PASSWORD: athlex123
+    ports:
+      - "5433:5432"
+    volumes:
+      - athlex_pgdata:/var/lib/postgresql/data
+
+volumes:
+  athlex_pgdata:
